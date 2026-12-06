@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>स्वादिष्ट भोजनालय | Digital Menu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#172033;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#15213b,#304d78);color:#fff;padding:25px 18px 22px;border-radius:0 0 24px 24px}
+.head{max-width:760px;margin:auto}header .tag{font-size:12px;letter-spacing:2px;color:#f7ca65;font-weight:bold}h1{margin:8px 0;font-size:28px}header p{margin:0;color:#e3eaf5;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}.intro{background:white;border-radius:15px;padding:14px;margin:0 0 16px;box-shadow:0 3px 14px #1822300b;font-size:13px;line-height:1.55}
+h2{font-size:19px;margin:19px 0 11px}.field{width:100%;padding:13px;border:1px solid #d5dae4;border-radius:10px;font-size:15px;margin:5px 0 10px;background:white}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tab{border:1px solid #d4d9e2;background:white;border-radius:22px;padding:9px 14px;white-space:nowrap}.tab.active{background:#15213b;color:white;border-color:#15213b}
+.item{display:flex;align-items:center;gap:12px;background:white;border-radius:14px;padding:12px;margin:9px 0;box-shadow:0 3px 12px #18223009}.emoji{font-size:31px;background:#fff3dc;border-radius:12px;padding:11px}.info{flex:1}.info b{display:block;margin-bottom:5px}.info small{color:#788294}.price{font-weight:bold;color:#172033;margin-top:5px}
+.controls{display:flex;align-items:center;gap:9px}.controls button{width:32px;height:32px;border:0;border-radius:9px;background:#15213b;color:white;font-size:19px}.controls span{min-width:14px;text-align:center}
+.panel{background:#fff;border-radius:16px;padding:15px;margin:17px 0;box-shadow:0 3px 14px #1822300b}.line{display:flex;justify-content:space-between;gap:10px;margin:8px 0;font-size:14px}.total{font-weight:bold;font-size:21px;border-top:1px solid #e6e8ee;padding-top:13px;margin-top:13px}
+.primary{width:100%;border:0;background:#16834a;color:white;border-radius:11px;padding:15px;font-size:16px;font-weight:bold;margin-top:8px}.hint{font-size:12px;color:#737d8d;line-height:1.5}
+footer{text-align:center;color:#7b8493;font-size:12px;padding:12px 0 28px}
+</style></head>
+<body>
+<header><div class="head"><div class="tag">DIGITAL MENU • DEMO</div><h1>स्वादिष्ट भोजनालय</h1><p>चविष्ट जेवण • उत्तम सेवा • मनापासून स्वागत</p></div></header>
+<main>
+<div class="intro"><b>नमस्कार! स्वागत आहे 👋</b><br>खालील मेन्यूमधून पदार्थ निवडा. Quantity ठरवा आणि ऑर्डर WhatsApp वर पाठवा. <br><span class="hint">ही नमुना हॉटेल वेबसाइट आहे. नाव, पदार्थ, दर आणि WhatsApp नंबर तुमच्या क्लायंटनुसार बदलता येतील.</span></div>
+<h2>ग्राहकाची माहिती</h2>
+<input class="field" id="customer" placeholder="तुमचं नाव *">
+<input class="field" id="table" placeholder="टेबल नंबर / Takeaway *">
+<input class="field" id="phone" inputmode="numeric" value="919623871370" placeholder="हॉटेलचा WhatsApp नंबर (91XXXXXXXXXX) *">
+<h2>आमचा मेन्यू</h2><div class="tabs" id="tabs"></div><div id="menu"></div>
+<section class="panel"><h2 style="margin-top:0">तुमची ऑर्डर</h2><div id="cartItems" class="hint">अजून पदार्थ निवडलेले नाहीत.</div><div class="line total"><span>एकूण बिल</span><span id="total">₹0</span></div><button class="primary" onclick="sendOrder()">WhatsApp वर ऑर्डर पाठवा</button><p class="hint">WhatsApp उघडल्यानंतर ऑर्डर तपासून ग्राहकाने Send दाबायचे आहे. मेसेज आपोआप पाठवला जात नाही.</p></section>
+<footer>स्वादिष्ट भोजनालय • Digital Ordering Demo</footer>
+</main>
+<script>
+const products=[
+{id:1,n:"वडापाव",p:20,c:"नाश्ता",e:"🍔",d:"गरमागरम मुंबई स्टाइल"},
+{id:2,n:"समोसा",p:20,c:"नाश्ता",e:"🥟",d:"कुरकुरीत बटाटा समोसा"},
+{id:3,n:"मिसळ पाव",p:80,c:"नाश्ता",e:"🍛",d:"झणझणीत मिसळ आणि पाव"},
+{id:4,n:"पाव भाजी",p:90,c:"नाश्ता",e:"🥘",d:"बटरसह स्पेशल पाव भाजी"},
+{id:5,n:"इडली सांबार",p:60,c:"नाश्ता",e:"🥣",d:"सॉफ्ट इडली आणि सांबार"},
+{id:6,n:"व्हेज थाळी",p:130,c:"जेवण",e:"🍱",d:"पोळी, भाजी, भात, आमटी"},
+{id:7,n:"पनीर मसाला",p:170,c:"जेवण",e:"🧀",d:"स्पेशल पनीर ग्रेव्ही"},
+{id:8,n:"व्हेज पुलाव",p:110,c:"जेवण",e:"🍚",d:"मसालेदार भाज्यांचा पुलाव"},
+{id:9,n:"दाल खिचडी",p:100,c:"जेवण",e:"🥘",d:"घरगुती चव"},
+{id:10,n:"चपाती",p:12,c:"जेवण",e:"🫓",d:"ताजी पोळी"},
+{id:11,n:"चहा",p:15,c:"पेय",e:"☕",d:"गरम कटिंग चहा"},
+{id:12,n:"कॉफी",p:30,c:"पेय",e:"☕",d:"गरम कॉफी"},
+{id:13,n:"लिंबू सरबत",p:25,c:"पेय",e:"🍋",d:"थंडगार सरबत"},
+{id:14,n:"कोल्ड ड्रिंक",p:40,c:"पेय",e:"🥤",d:"थंड पेय"},
+{id:15,n:"गुलाब जामुन",p:40,c:"मिठाई",e:"🍮",d:"2 नग"}
+];
+let cart={},cat="सर्व";
+const cats=["सर्व","नाश्ता","जेवण","पेय","मिठाई"];
+function tabs(){document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="tab ${cat===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join("")}
+function choose(c){cat=c;tabs();menu()}
+function menu(){document.getElementById("menu").innerHTML=products.filter(x=>cat==="सर्व"||x.c===cat).map(x=>`<div class="item"><div class="emoji">${x.e}</div><div class="info"><b>${x.n}</b><small>${x.d}</small><div class="price">₹${x.p}</div></div><div class="controls"><button onclick="qty(${x.id},-1)">−</button><span>${cart[x.id]||0}</span><button onclick="qty(${x.id},1)">+</button></div></div>`).join("")}
+function qty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];menu();cartView()}
+function cartView(){let a=products.filter(x=>cart[x.id]);document.getElementById("cartItems").innerHTML=a.length?a.map(x=>`<div class="line"><span>${x.n} × ${cart[x.id]}</span><b>₹${x.p*cart[x.id]}</b></div>`).join(""):"अजून पदार्थ निवडलेले नाहीत.";document.getElementById("total").textContent="₹"+a.reduce((s,x)=>s+x.p*cart[x.id],0)}
+function sendOrder(){let ph=document.getElementById("phone").value.replace(/\D/g,""),nm=document.getElementById("customer").value.trim(),tb=document.getElementById("table").value.trim(),a=products.filter(x=>cart[x.id]);if(!a.length)return alert("कृपया मेन्यूमधून पदार्थ निवडा.");if(!nm||!tb)return alert("नाव आणि टेबल नंबर / Takeaway भरा.");if(ph.length<10)return alert("हॉटेलचा WhatsApp नंबर देशकोडसह भरा. भारतासाठी 91 ने सुरू करा.");let sum=a.reduce((s,x)=>s+x.p*cart[x.id],0),rows=a.map(x=>`${x.n} x ${cart[x.id]} = ₹${x.p*cart[x.id]}`);let msg=`नवीन ऑर्डर - स्वादिष्ट भोजनालय\nग्राहक: ${nm}\nटेबल / प्रकार: ${tb}\n\n${rows.join("\n")}\n\nएकूण: ₹${sum}`;window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg),"_blank")}
+tabs();menu();cartView();
+</script></body></html>
